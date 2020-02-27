@@ -1,4 +1,4 @@
-# Notes on the source
+# Notes on the Gloom source
 
 Gloom makes heavy use of 16.16 fixed-point maths (old Amiga Blitz Basic users will recognise this as the "Quick" data type). But going through the code caused my to scratch my head on occasion - sometimes some fields seemed to being used as an integer, and sometimes as a Quick. For instance, there's a "frame" field that holds the animation frame of objects.
 
@@ -35,4 +35,25 @@ But sometimes `frame` would be set up directly, and looked like an integer:
 
 The answer is the difference between `move` and `move.l`. 68K has 32bit .l, 16bit .w, and 8bit .b operations. The assembler used assumes anything without an explicit type is .w. By doing 16bit .w operation on Quick types in memory, _the integer part of a Quick can be directly manipulated_. 
 
-The integer part is used because 68K is big-endian. Note a .w move from a register, rather than memory, would get the fractional part.
+The integer part is used because 68K is big-endian. Note a .w move from a register, rather than memory, would get the fractional part. This is used less often, but does have its place:
+
+```
+	mulu.l	#92681,d4:d3	;mult by sqr(2)
+	move	d4,d3
+	swap	d3
+```
+This is multiplying 2 16.16 Quicks together to get a 32.32 fixed point value in the d4:d3 register pair (a 68020+ instruction, incidentally). To quickly turn this back into a 16.16 Quick, a 16bit word move is done from the LSBs of d4 into the LSBs of d3. This leaves d3 with the least significant 16 bits of the integer part in its LSBs, and the  most significant 16 bits of the fractional part in its MSBs. The swap instruction, which swaps the 16bit halfs of a register around, then gets everything in the correct place.
+
+```
+d4                          : d3
+I31 I30 I29 ... I02 I01 I00 : F31 F30 F29 ... F02 F01 F00
+
+16 bit word move, d3 becomes
+
+F31 F30 F29 ... F17 F16 I15 I14 ... I02 I01 I00
+
+After swap becomes
+
+I15 I14 ... I01 I00 F31 F30 ... F18 F17 F16
+```
+
