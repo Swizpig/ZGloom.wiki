@@ -1,0 +1,14 @@
+#ZGloom
+
+## What is ZGloom?
+
+A C++ reimplementation/port of [Gloom](https://en.wikipedia.org/wiki/Gloom_(video_game)), an Amiga FPS.
+
+## "Reimplementation/port"? 
+
+The Gloom source was [released](https://github.com/earok/GloomAmiga), but is M68K assembly. This has been partly been converted (manually, so there are likely still many inaccuracies) to C++ and put in an SDL2 framework. The renderer is currently software only.
+
+## What's missing?
+Some power-ups and the Underkill sub-game. The back-end of the renderer is original and a bit flaky (and actually less accurate then original Gloom), especially at higher resolutions. There's also infinite lives at the moment.
+
+More options for configuration are coming soon.
