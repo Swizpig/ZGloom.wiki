@@ -4,6 +4,8 @@
 
 A C++ reimplementation/port of [Gloom](https://en.wikipedia.org/wiki/Gloom_(video_game)), an Amiga FPS.
 
+Absolutely no connection to ZDoom, I was just stuck for a name and thought it was funny. I'm open to suggestions.
+
 ## "Reimplementation/port"? 
 
 The Gloom source was [released](https://github.com/earok/GloomAmiga), but is M68K assembly. This has been partly been converted (manually, so there are likely still many inaccuracies) to C++ and put in an SDL2 framework. The renderer is currently software only.
