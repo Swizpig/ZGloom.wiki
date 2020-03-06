@@ -1,5 +1,6 @@
 # Notes on the Gloom source
 
+### Maths
 Gloom makes heavy use of 16.16 fixed-point maths (old Amiga Blitz Basic users will recognise this as the "Quick" data type). But going through the code caused my to scratch my head on occasion - sometimes some fields seemed to being used as an integer, and sometimes as a Quick. For instance, there's a "frame" field that holds the animation frame of objects.
 
 ```
@@ -58,3 +59,14 @@ I15 I14 ... I01 I00 F31 F30 ... F18 F17 F16
 ```
 
 Values that will never exceed 1.0, such as normalised direction vectors and sine lookup tables, are often stored as 15bit fraction fixed point values due to the need for a sign bit. This leads to a lot "add.l d0, d0" cases in the code to bump them up to 16 bit fracs and use them in Quick maths.
+
+### Versions
+* gloom.s is the one I've most used for reference. It's the original copper-chunky Gloom. It also bakes a few more things into the executable than later versions, such as the title screen.
+* gloom2.s is the - apparently incomplete - Gloom Deluxe source, which moved to a more conventional 256 colour planar display. I say incomplete as there's no code for handling the new gun graphics. 
+* ap.s is, I suspect, the Amiga Power demo. It contains a "onedemo" define to presumably switch it into the demo for The One magazine, but it's not actually used as far as I can see.
+
+Speaking of, the "quezzies" and "theone" files in the source drop are from an interview with The One.
+
+> It's weird, like Amiga programmers think Doom is all
+about walking around buildings, twiddling your thumbs, going 'ahhh, that's a
+nice wall'.
