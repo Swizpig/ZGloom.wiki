@@ -71,8 +71,8 @@ about walking around buildings, twiddling your thumbs, going 'ahhh, that's a
 nice wall'.
 
 ### Amiga Specifics
-I largely sidestepped this as the backend of the renderer is my own. Some Amiga knowledge was sill needed though:
+I largely sidestepped this as the backend of the renderer is my own. Some Amiga knowledge was still needed though:
 
-* Audio was reasonably easy. XMP handles all music, and a bit of Googling reveals how Paula's period-setting converts to a samplerate. Amiga raw audio samples are converted to a faked-up WAV in memory then fed to SDL_Mixer
+* Audio was reasonably easy. XMP handles all music, and a bit of Googling reveals how Paula's period-setting converts to a samplerate. Amiga raw audio samples are converted to a faked-up WAV in memory then fed to SDL_Mixer.
 * IFFs needed decoding for the title/inter-level screens. Not a huge problem as the decompression is well documented. Biggest gotcha - the palette colours are encoded with the top 4 bits of the RGB triplet, then the bottom 4. Presumably for AGA backwards compatibility with OCS/ECS. Gloom 3 / Zombie Massacre use some odd-sized images so padding/clipping is needed.
 * The font, of all the damn things. I think it's a Blitz Basic "Shapes" file, but couldn't find decent documentation so had to go back-and-forth to the source and go "Ah, this value in the file is written to this Blitter register, therefore it is the width" and so on.
