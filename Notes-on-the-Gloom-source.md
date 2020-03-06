@@ -57,3 +57,4 @@ After swap becomes
 I15 I14 ... I01 I00 F31 F30 ... F18 F17 F16
 ```
 
+Values that will never exceed 1.0, such as normalised direction vectors and sine lookup tables, are often stored as 15bit fraction fixed point values due to the need for a sign bit. This leads to a lot "add.l d0, d0" cases in the code to bump them up to 16 bit fracs and use them in Quick maths.
