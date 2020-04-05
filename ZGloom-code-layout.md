@@ -53,3 +53,6 @@ Loading and playing of sound samples. Converts Amiga raw sampledata into somethi
 ### titlescreen.cpp
 Handles the titlescreen menu.
 
+### zgloom.cpp
+The main entry point. Sets up SDL, SDL_Mixer, XMP, etc. The main loop, which uses script.cpp to parse and execute the script.
+
